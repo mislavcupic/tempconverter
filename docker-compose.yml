@@ -1,0 +1,68 @@
+# #with orcherstration
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: tempconverter
+    volumes:
+      - db_data:/var/lib/mysql
+
+  app:
+    image: quay.io/mcupic/tempconverter:dev # Ispravljeno korisničko ime
+    ports:
+      - "5000:5000"
+    environment:
+      DB_USER: root
+      DB_PASS: rootpassword
+      DB_HOST: db
+      DB_NAME: tempconverter
+      STUDENT: "Mislav Čupić"
+      COLLEGE: "Algebra"
+    depends_on:
+      - db
+
+
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+
+volumes:
+  db_data:
+
+
+
+# #version without orchestration
+# version: '3.8'
+
+# services:
+#   db:
+#     image: mysql:8.0
+#     restart: always
+#     environment:
+#       MYSQL_ROOT_PASSWORD: rootpassword
+#       MYSQL_DATABASE: tempconverter
+#     volumes:
+#       - db_data:/var/lib/mysql
+
+#   app:
+#     image: quay.io/mcupic/tempconverter:dev
+#     restart: always
+#     ports:
+#       - "5000:5000"
+#     environment:
+#       DB_USER: root
+#       DB_PASS: rootpassword
+#       DB_HOST: db
+#       DB_NAME: tempconverter
+#       STUDENT: "Mislav Čupić"
+#       COLLEGE: "Algebra Bernays University"
+#     depends_on:
+#       - db
+
+# volumes:
+#   db_data:

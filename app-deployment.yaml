@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tempconverter-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tempconverter
+  template:
+    metadata:
+      labels:
+        app: tempconverter
+    spec:
+      containers:
+      - name: tempconverter-app
+        image: quay.io/mcupic/tempconverter:dev
+        env:
+        - name: DB_USER
+          value: root
+        - name: DB_PASS
+          value: rootpassword
+        - name: DB_HOST
+          value: mysql-service
+        - name: DB_NAME
+          value: tempconverter
+        - name: STUDENT
+          value: "Mislav Čupić"
+        - name: COLLEGE
+          value: "Algebra"
+        ports:
+        - containerPort: 5000
